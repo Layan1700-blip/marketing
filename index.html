@@ -11,6 +11,7 @@
 :root{color-scheme:light dark;--steel:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4a535b,#a3adb5);--line:light-dark(#b3bcc4,#353b41);--red:#7c4dd8;--g:#bce946;--p:#7c4dd8;--blk:#0b0d0f;--field:light-dark(#f2f4f6,#16191c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:var(--steel);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.1;margin:0}
@@ -234,7 +235,8 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
 .adm h3{font-size:22px}.adm p{margin:0;color:var(--mute)}
 .ar{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) auto;gap:10px}
 @media(max-width:560px){.ar{grid-template-columns:minmax(0,1fr)}}
-.st2{min-height:1.4em;font-size:14px}
+.st2{min-height:1.4em;font-size:14px;margin:0}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}@media(max-width:480px){.cd{grid-template-columns:minmax(0,1fr)}}
 .empty p{margin:0;color:var(--mute);max-width:44ch}
 </style>
 <section id="start"><div class="w">
@@ -272,17 +274,12 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
     <div id="host" hidden></div>
     <div id="pay" class="pay" hidden>
       <h3>خلصت خططك المجانية</h3>
-      <p>عجبتك الخطط؟ اختر باقة وكمّل تخطيط مشاريعك. الدفع والتفعيل يتم عن طريق واتساب، وتنضاف الخطط لحسابك خلال وقت قصير.</p>
+      <p>عجبتك الخطط؟ اطلب الباقة عن طريق واتساب، وبعد الدفع يوصلك <b>كود تفعيل</b> تكتبه هنا وتكمّل.</p>
       <div class="pk" id="pk"></div>
-      <div class="mid"><span>رقم عضويتك (أرسله مع طلبك):</span><code id="uidt">—</code><button class="chip" type="button" id="cpid">نسخ</button></div>
+      <div class="cd"><label>عندك كود تفعيل؟<input id="code" dir="ltr" autocomplete="off" placeholder="مثال: K7Q2-M9XA"></label><button class="btn" type="button" id="usecode">تفعيل الكود</button></div>
+      <p class="st2" id="cst"></p>
     </div>
   </section>
-  </div>
-  <div class="adm" id="adm" hidden>
-    <h3>لوحة المالك</h3>
-    <p>هذي اللوحة تظهر لك أنت بس. لما يدفع عميل، الصق رقم عضويته واختر عدد الخطط اللي تبي تضيفها له.</p>
-    <div class="ar"><input id="aid" placeholder="رقم عضوية العميل" dir="ltr"><input id="an" type="number" min="1" value="5" inputmode="numeric"><button class="btn" type="button" id="aadd">أضف الخطط</button></div>
-    <p class="st2" id="ast"></p>
   </div>
 </div></section>
 
@@ -323,6 +320,7 @@ footer{background:var(--blk);color:#fff;padding-block:clamp(56px,8vw,96px) max(3
   <div class="fb"><span><img src="logo.png" alt=""><b class="nm" style="font-family:Readex Pro;font-size:20px;color:#fff">خطة تسويقية لمشروعك<i>.</i></b></span><span>الخطط مولّدة بالذكاء الاصطناعي، راجعها قبل التنفيذ.</span></div>
 </div></footer>
 
+<script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
 <script>
@@ -401,106 +399,63 @@ const render=t=>{last=t;
   else{md.textContent=t;md.style.whiteSpace='pre-wrap'}};
 
 const st=(t,err)=>{$('st').textContent=t;$('st').className='st'+(err?' err':'')};
-let samp=null,ctl=null;
-claude.use("sample").then(s=>{samp=s;if(!s)st('توليد الخطة غير متاح في هذا العرض',true)}).catch(()=>{});
-
-// ---- free quota: 3 plans, then paid packages ----
-const FREE=2, WA='966553631700';
+let ctl=null;
+const API=(window.MP_CONFIG&&window.MP_CONFIG.workerUrl||'').replace(/\/$/,'');
+const WA='966553631700';
 const PKG=[["باقة ٥ خطط",5,50,1]];
-let db=null,uid=null,owner=false,used=0,extra=0,ready=false;
-const left=()=>owner?Infinity:Math.max(0,FREE+extra-used);
+// device id: identifies this phone's browser for the 2 free plans
+let dev='';try{dev=localStorage.getItem('mp-dev')||''}catch(e){}
+if(!dev){dev=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));try{localStorage.setItem('mp-dev',dev)}catch(e){}}
+let code='';try{code=localStorage.getItem('mp-code')||''}catch(e){}
+let q={free:null,paid:0};
+const left=()=>(q.free||0)+(q.paid||0);
 function showQuota(){
-  const q=$('quota');q.hidden=false;
-  if(owner){q.textContent='أنت المالك: خططك بلا حدود';return}
+  const el=$('quota');if(q.free===null){el.hidden=true;return}el.hidden=false;el.innerHTML='';
   const n=left();
-  q.innerHTML='';
-  if(n>0){q.append('باقي لك ');const b=document.createElement('b');b.textContent=ar(n);q.append(b,n==1?' خطة':n==2?' خطتين':n<=10?' خطط':' خطة', extra?'':' مجانية')}
-  else q.textContent='خلصت خططك. اختر باقة عشان تكمل.';
+  if(n>0){el.append('باقي لك ');const b=document.createElement('b');b.textContent=ar(n);el.append(b,n==1?' خطة':n==2?' خطتين':n<=10?' خطط':' خطة',q.paid?'':' مجانية')}
+  else el.textContent='خلصت خططك. اختر باقة عشان تكمل.';
+}
+async function loadQuota(){
+  if(!API){st('الموقع لسه ما انربط بالخادم (config.js)',true);return}
+  try{const r=await fetch(API+'/quota?device='+encodeURIComponent(dev)+'&code='+encodeURIComponent(code));if(r.ok){q=await r.json();showQuota()}}catch(e){}
 }
 function showPay(){
   $('empty').hidden=true;host.hidden=true;$('pay').hidden=false;$('acts').hidden=true;
   $('ttl').textContent='كمّل مع باقة';st('');
-  $('uidt').textContent=uid||'غير متاح';
-  $('pk').innerHTML=PKG.map(([n,c,p,hi])=>{const msg=`السلام عليكم، أبي أشترك في ${n} (${c} خطة بـ ${p} ريال).`+(uid?`\nرقم عضويتي: ${uid}`:'');return `<a class="${hi?'hi':''}" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}"><b>${n}</b><strong>${ar(p)} ريال</strong><span>${ar(c)} خطة تسويقية</span><em>اطلب عبر واتساب</em></a>`}).join('');
+  $('pk').innerHTML=PKG.map(([n,c,p,hi])=>{const msg=`السلام عليكم، أبي أشترك في ${n} (${c} خطط بـ ${p} ريال) من موقع خطة تسويقية لمشروعك.`;return `<a class="${hi?'hi':''}" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}"><b>${n}</b><strong>${ar(p)} ريال</strong><span>${ar(c)} خطط تسويقية</span><em>اطلب عبر واتساب</em></a>`}).join('');
 }
-async function loadQuota(){
-  // free plans are counted per device (this phone's browser)
-  try{used=+localStorage.getItem('mp-used')||0}catch(e){}
-  try{
-    const [u,d]=await Promise.all([claude.use("user"),claude.use("db")]);
-    owner=(await u?.isOwner())??false;
-    uid=u?await u.id():null; db=uid?d:null;
-    if(db){
-      const b=await db.doc("credits/"+uid).get();
-      extra=b.exists?(+b.data().plans||0):0;
-    }
-    if(owner)$('adm').hidden=false;
-  }catch(e){}
-  ready=true;showQuota();
-}
-async function countUse(){
-  used++;
-  try{localStorage.setItem('mp-used',used)}catch(e){}
-  showQuota();
-}
-loadQuota();
-$('cpid').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(uid||'');$('cpid').textContent='تم ✓'}catch(e){}});
-$('aadd').addEventListener('click',async()=>{
-  const id=$('aid').value.trim(),n=parseInt($('an').value,10),a=$('ast');
-  if(!id||!(n>0)){a.textContent='اكتب رقم العضوية وعدد الخطط';return}
-  if(!db){a.textContent='الحفظ غير متاح الحين، جرب بعد شوي';return}
-  $('aadd').disabled=true;
-  try{const s=await db.doc("credits/"+id).get();const cur=s.exists?(+s.data().plans||0):0;await db.doc("credits/"+id).set({plans:cur+n});a.textContent=`تمت الإضافة ✓ صار عنده ${ar(cur+n)} خطة مدفوعة`;$('aid').value=''}
-  catch(e){a.textContent='ما قدرت أحفظ: '+(e&&e.message||'خطأ')}
-  finally{$('aadd').disabled=false}
+$('usecode').addEventListener('click',async()=>{
+  const c=$('code').value.trim().toUpperCase(),m=$('cst');
+  if(!c){m.textContent='اكتب الكود أول';return}
+  $('usecode').disabled=true;m.textContent='جاري التحقق…';
+  try{const r=await fetch(API+'/quota?device='+encodeURIComponent(dev)+'&code='+encodeURIComponent(c));const d=await r.json();
+    if(d.codeValid){code=c;try{localStorage.setItem('mp-code',c)}catch(e){}q=d;showQuota();m.textContent=`تم التفعيل ✓ عندك ${ar(d.paid)} خطط`;$('pay').hidden=true;$('empty').hidden=false;$('ttl').textContent='شاشة الخطة'}
+    else m.textContent='الكود غير صحيح أو خلصت خططه'}
+  catch(e){m.textContent='ما قدرت أتحقق، جرب بعد شوي'}
+  finally{$('usecode').disabled=false}
 });
-
-function prompt(o){
-return `أنت خبير تسويق سعودي محترف بخبرة 15 سنة في السوق السعودي والخليجي. اكتب خطة تسويقية عملية ومفصلة باللغة العربية (بأسلوب واضح، ويمكن استخدام لمسة خفيفة من اللهجة السعودية في أفكار المحتوى) مبنية على بيانات المشروع التالية فقط:
-
-- اسم المشروع: ${o.name}
-- نوع النشاط: ${o.type}
-- المرحلة: ${o.stage}
-- الوصف: ${o.desc}
-- الجمهور المستهدف: ${o.aud||'غير محدد — اقترح الأنسب'}
-- السوق/المدينة: ${o.mkt||'السعودية'}
-- الميزانية الشهرية: ${o.bud?o.bud+' ريال':'غير محددة — اقترح ميزانية واقعية'}
-- الهدف الرئيسي: ${o.goal}
-- مدة الخطة: ${o.dur}
-- القنوات المفضلة: ${o.ch.length?o.ch.join('، '):'غير محددة — اختر الأنسب'}
-- ملاحظات: ${o.note||'لا يوجد'}
-
-اكتب بصيغة Markdown بهذه الأقسام بالترتيب، باستخدام ## للعناوين:
-## الخلاصة — 3 إلى 4 أسطر: الاستراتيجية الأساسية وأهم 3 خطوات تبدأ فيها هذا الأسبوع.
-## تحليل SWOT — جدول مختصر.
-## شخصيات العملاء — 2 إلى 3 شخصيات (اسم، عمر، احتياج، وين يتواجد أونلاين، وش يقنعه).
-## الرسالة والتموضع — جملة التموضع، 3 رسائل تسويقية رئيسية، ونبرة الصوت.
-## القنوات التسويقية — لكل قناة: ليش مناسبة، نوع المحتوى، عدد المنشورات أسبوعياً.
-## أفكار محتوى جاهزة — 10 أفكار محددة وقابلة للتنفيذ فوراً (فكرة + صيغة + قناة).
-## توزيع الميزانية — جدول بالريال والنسبة لكل بند، ومجموعه يساوي الميزانية الشهرية بالضبط.
-## الجدول الزمني — جدول مقسم على مدة الخطة (أسابيع لشهر واحد، أشهر لما هو أطول) مع المهام.
-## المواسم والفرص — المناسبات السعودية القريبة المناسبة للمشروع (رمضان، العيد، اليوم الوطني، يوم التأسيس، العودة للمدارس، موسم الرياض… حسب الصلة).
-## مؤشرات الأداء — جدول: المؤشر، الهدف الرقمي الواقعي، أداة القياس.
-## أخطاء تجنبها — 4 نقاط.
-
-كن محدداً وعملياً وواقعياً بالأرقام، وتجنب الكلام العام. لا تضف مقدمة أو خاتمة خارج هذه الأقسام.`}
+loadQuota();
 
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const o=get();
   if(!o.name||!o.type||!o.desc){st('عبّ اسم المشروع ونوعه ووصفه أول',true);(!o.name?$('name'):!o.type?$('type'):$('desc')).focus();return}
-  if(!samp){st('توليد الخطة غير متاح في هذا العرض — افتح الصفحة من claude.ai',true);return}
-  if(ready&&left()<=0){showPay();return}
-  $('pay').hidden=true;
+  if(!API){st('الموقع لسه ما انربط بالخادم',true);return}
+  if(q.free!==null&&left()<=0){showPay();return}
   ctl=new AbortController();
-  $('go').disabled=true;$('empty').hidden=true;host.hidden=false;$('acts').hidden=false;$('stop').hidden=false;
+  $('pay').hidden=true;$('go').disabled=true;$('empty').hidden=true;host.hidden=false;$('acts').hidden=false;$('stop').hidden=false;
   $('ttl').textContent='خطة '+o.name;st('جاري كتابة الخطة…');render('');
+  let text='';
   try{
-    const r=await samp(prompt(o),{modelTier:'complex',signal:ctl.signal,cache:false,onText:({text})=>{if(text)render(text)}});
-    render(r.text);st(r.truncated?'الخطة طويلة وانقطعت في آخرها':'الخطة جاهزة ✓');countUse();
+    const r=await fetch(API+'/plan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({device:dev,code,project:o}),signal:ctl.signal});
+    if(r.status===402){host.hidden=true;showPay();q.free=0;q.paid=0;showQuota();return}
+    if(r.status===429){st('طلبات كثيرة، جرب بعد دقيقة',true);return}
+    if(!r.ok||!r.body){st('صار خطأ، جرب مرة ثانية',true);return}
+    const rd=r.body.getReader(),dec=new TextDecoder();
+    for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});render(text)}
+    st('الخطة جاهزة ✓');loadQuota();
   }catch(err){
-    if(err&&err.text)render(err.text);
-    st(err&&err.code==='not_granted'?'ما تم السماح بالتوليد':err&&err.code==='rate_limited'?'طلبات كثيرة، جرب بعد شوي':ctl.signal.aborted?'تم الإيقاف':'صار خطأ، جرب مرة ثانية',true);
+    st(ctl.signal.aborted?'تم الإيقاف':'صار خطأ، جرب مرة ثانية',true);
   }finally{$('go').disabled=false;$('stop').hidden=true;$('go').textContent='أعد إنشاء الخطة'}
 });
 $('stop').addEventListener('click',()=>ctl&&ctl.abort());
