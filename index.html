@@ -67,7 +67,7 @@ nav.top .btn{min-height:44px;padding:8px 18px}
     <h1>مشروعك يستاهل خطة،<span>مو تخمين.</span></h1>
     <p>اكتب تفاصيل مشروعك في دقيقتين، وتطلع لك خطة تسويقية كاملة مفصّلة على نشاطك وجمهورك وميزانيتك والسوق السعودي.</p>
     <div class="cta"><a class="btn" href="#start">ابدأ خطتك الحين</a><a class="btn o" href="#get">وش بتحصل؟</a></div>
-    <p class="free">مجاني <b>بالكامل</b>، وبدون حد لعدد الخطط.</p>
+    <p class="free">أول خطتين <b>مجاناً</b>، وبدون تسجيل.</p>
     <div class="facts"><div><b>١١</b>قسم في كل خطة</div><div><b>١٠</b>أفكار محتوى جاهزة</div><div><b>بالريال</b>ميزانية موزّعة بالتفصيل</div></div>
   </div>
 
@@ -216,6 +216,20 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
 #host{padding:8px 22px 30px;contain:paint;overflow:auto}
 .empty{padding:40px 26px;display:grid;gap:14px;align-content:center;flex:1}
 .empty h3{font-size:26px}
+.quota{margin:0;text-align:center;font-size:14px;color:var(--mute)}
+.quota b{color:var(--ink)}
+.pay{padding:32px 26px;display:grid;gap:16px}
+.pay h3{font-size:26px}
+.pay p{margin:0;color:var(--mute);max-width:52ch}
+.pk{display:grid;grid-template-columns:minmax(0,300px)}
+.pk a{display:grid;gap:4px;padding:18px;border:2px solid var(--p);text-decoration:none;background:color-mix(in srgb,var(--p) 10%,var(--field))}
+.pk b{font-family:"Readex Pro";font-size:20px}
+.pk strong{font-family:"Readex Pro";font-size:30px;line-height:1.1}
+.pk span{color:var(--mute);font-size:14px}
+.pk em{font-style:normal;justify-self:start;margin-top:8px;background:var(--p);color:#fff;padding:6px 12px;font-weight:700;font-size:14px}
+.cd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+@media(max-width:480px){.cd{grid-template-columns:minmax(0,1fr)}}
+.cst{min-height:1.4em;font-size:14px;margin:0}
 .empty p{margin:0;color:var(--mute);max-width:44ch}
 </style>
 <section id="start"><div class="w">
@@ -244,6 +258,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
     </fieldset>
     <label>ملاحظات إضافية<small>منافسين، مواسم مهمة، أشياء جربتها وما نفعت</small><textarea id="note" rows="2"></textarea></label>
     <button class="btn go" id="go" type="submit">أنشئ الخطة التسويقية</button>
+    <p class="quota" id="quota"></p>
   </form>
   <section class="out" aria-live="polite">
     <div class="bar"><h3 id="ttl">شاشة الخطة</h3><span class="st" id="st">بانتظار بيانات مشروعك</span>
@@ -251,6 +266,13 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
     </div>
     <div id="empty" class="empty"><h3>الخطة بتظهر هنا</h3><p>عبّ بيانات مشروعك على اليمين واضغط "أنشئ الخطة التسويقية"، وبتشوفها تنكتب قسم قسم.</p></div>
     <div id="host" hidden></div>
+    <div id="pay" class="pay" hidden>
+      <h3>خلصت خططك المجانية</h3>
+      <p>عجبتك الخطط؟ اطلب الباقة عن طريق واتساب، وبعد الدفع يوصلك <b>كود تفعيل</b> تكتبه هنا وتكمّل.</p>
+      <div class="pk"><a class="hi" id="buy" href="#"><b>باقة ٥ خطط</b><strong>٥٠ ريال</strong><span>٥ خطط تسويقية كاملة</span><em>اطلب عبر واتساب</em></a></div>
+      <div class="cd"><label>عندك كود تفعيل؟<input id="code" dir="ltr" autocomplete="off" placeholder="مثال: K7Q2M-9XAB4"></label><button class="btn" type="button" id="usecode">تفعيل الكود</button></div>
+      <p class="cst" id="cst"></p>
+    </div>
   </section>
   </div>
 </div></section>
@@ -313,7 +335,7 @@ const XB=[["إعلانات سناب وتيك توك",2400],["مؤثرين محل
 $('xb').innerHTML=XB.map(([n,v])=>`<div><span>${n}</span><s><i style="width:${v/2400*100}%"></i></s><em>${ar(v)} ر.س</em></div>`).join('');
 
 // faq
-const Q=[["هل الموقع مجاني؟","إيه، مجاني بالكامل، بدون تسجيل وبدون حد لعدد الخطط."],["كم تاخذ الخطة وقت؟","ثواني. تعبّي البيانات وتضغط الزر وتطلع لك الخطة كاملة على طول."],["هل الخطة مناسبة للسوق السعودي؟","إيه، الخطة مكتوبة للسوق السعودي والخليجي: القنوات اللي يستخدمها الجمهور هنا، والمواسم المحلية، والميزانية بالريال."],["مشروعي لسه فكرة، ينفع؟","ينفع. اختر مرحلة \"فكرة لم تُطلق بعد\" وبتركز الخطة على التحضير للإطلاق وبناء أول جمهور."],["ما أعرف كم ميزانيتي، وش أسوي؟","خلّ الخانة فاضية وبتقترح لك الخطة ميزانية واقعية تناسب حجم مشروعك وهدفك."],["هل بياناتي تنحفظ؟","البيانات اللي تكتبها تنحفظ في متصفحك بس، عشان ما تعيد كتابتها إذا رجعت."]];
+const Q=[["هل الموقع مجاني؟","أول خطتين مجاناً وبدون تسجيل. بعدها تقدر تطلب باقة ٥ خطط بـ٥٠ ريال عن طريق واتساب، ويوصلك كود تفعيل."],["كم تاخذ الخطة وقت؟","ثواني. تعبّي البيانات وتضغط الزر وتطلع لك الخطة كاملة على طول."],["هل الخطة مناسبة للسوق السعودي؟","إيه، الخطة مكتوبة للسوق السعودي والخليجي: القنوات اللي يستخدمها الجمهور هنا، والمواسم المحلية، والميزانية بالريال."],["مشروعي لسه فكرة، ينفع؟","ينفع. اختر مرحلة \"فكرة لم تُطلق بعد\" وبتركز الخطة على التحضير للإطلاق وبناء أول جمهور."],["ما أعرف كم ميزانيتي، وش أسوي؟","خلّ الخانة فاضية وبتقترح لك الخطة ميزانية واقعية تناسب حجم مشروعك وهدفك."],["هل بياناتي تنحفظ؟","البيانات اللي تكتبها تنحفظ في متصفحك بس، عشان ما تعيد كتابتها إذا رجعت."]];
 $('qs').innerHTML=Q.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 // hero console animation
@@ -377,16 +399,51 @@ let ctl=null;
 
 
 
+// ---- خطتين مجاناً لكل جهاز، وبعدها أكواد تفعيل ----
+const FREE=2,PACK=5,WA='966553631700';
+const HASHES=["a7b6ea45e66e897c74c8015722278be1c6a002cf923fee4fa53fcd83ecd2c5a5", "97d1fe3cfa91c249c009269228de54988089a9b9ac958665849ea64a2e8a34da", "97ae46dd987b6af9912aee944e557bbfbdbb261bbf64c53b46998c072a7129df", "7ecb08d0249b97d9d94dce4ebf62be153632b5026dbafbcc2422f004942eca31", "807d2e2f72164f0981304ce7f7a273dedda2499888bb3fd1edef623c7d9bbbc7", "33c56e73272f249fe93adbdf4438d7c9af2bf31702ffcf8b2066f51389a13523", "ed7b25c1340d28de5a0fb31f3c5e6d874454d9316bee916c51acb3fad815a4c5", "a989abdd14ff4ad96fd4e992e35aea699eb9f410f4c916673bff620d19b2a634", "b36e542bbd7e6d57fad243365405ffb59cbb44cfb260d99529a49b872a7e010e", "3a536bf935adb69f15f6e26fc3f33ac4c862a7ce502350a6de0c6a24056c59b3", "406f89eedec64a113ff0e48f7da7edd56328835faa5f22f4fd1e5dfbf3b5d342", "4615678bbeeecf66550c3fe8364e263922f7536ab7c8b5f8a10b7fb4a1e7b2b6", "8f1bcd8a332f7683dc2fc7a119aaeaa03e32300d1e9a9af7a14ff56189223508", "d55b9430f0bbcbc42d0977f48e0628514b87884a9def3f15079d04042cc2c8e6", "254d457996ee32cfc6fc3f4ac2e590fef0e30c1a0ac7381b9f409ac06b9654df", "667f9a74b4a83beb70c587d9bf143ce17ad5d8b0145aea9f41a797e5657f81d4", "f99e449f7a6d5b78aad32101cc52f05b5d7bdca8da6246433fff5747b28debf7", "592a88ac04ddeb8fa7b6a54d0e55c6f96cb145bd4c19a89644fe402099a92bcc", "2b32c919e1dcf0aa39660359bd29cb211f9aa913de680bcb8e9de2a8881a81c9", "ffad9c4bbd489cb1f3f7c695cb61eaad6cf3e80b6361765b9906e2ec157ae458", "2bec2552d0cb4c7301c2a4a2cc106c1dcab310d412e8c821dbb5ec208f433195", "44e8a6352361d510b877ea702d0514eb64bf16b5f79f8c9696796812e841aacb", "302444bb1697811d62d1e8500ce76c9f3b4998d0c9da00695dac278431d64795", "d057818c60576784151dc735bdc0adffc99a1720145addf0eacfee43d134458e", "4a1d8a44e5ec729b4406e85f308d91a0898753575c1aa82e31cdadad37c3faed", "f42ce7bdcda43b91dbf7792dab042b92ad408a39181030e437dcea682842aad5", "fdbafb1ba216b78669027fe39c15beb426f6b130f338b375ca67b1c679b1a30d", "25b783967102b8bcb49781403f2553c7b4ba8185398b2e5c5f4c661e1ee39ce2", "99d22893cdb1117963e85e9ee569f5dd81436675205de892866aab2be9c5b6f7", "e874ed119c636a2b965e889f972fcf3768d1973c4d15e24f79fc5990a5a04f6a"];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let used=LS.get('mp-used',0),extra=LS.get('mp-extra',0),usedCodes=LS.get('mp-codes',[]);
+const left=()=>Math.max(0,FREE+extra-used);
+function showQuota(){
+  const el=$('quota'),n=left();el.textContent='';
+  if(n>0){const b=document.createElement('b');b.textContent=n==1?'خطة وحدة':n==2?'خطتين':ar(n)+(n<=10?' خطط':' خطة');el.append('باقي لك ',b,extra?'':(n==2?' مجانيتين':n==1?' مجانية':' مجانية'))}
+  else el.textContent='خلصت خططك المجانية، اطلب الباقة عشان تكمل';
+}
+function showPay(){
+  $('pay').closest('.out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  $('empty').hidden=true;host.hidden=true;$('pay').hidden=false;$('acts').hidden=true;
+  $('ttl').textContent='كمّل مع الباقة';st('');
+  $('buy').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، أبي أشترك في باقة ٥ خطط (٥٠ ريال) من موقع خطة تسويقية لمشروعك.');
+}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('usecode').addEventListener('click',async()=>{
+  const m=$('cst');let c=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(c.length!==10){m.textContent='الكود يتكون من ١٠ حروف وأرقام';return}
+  c=c.slice(0,5)+'-'+c.slice(5);
+  try{const h=await sha(c);
+    if(!HASHES.includes(h)){m.textContent='الكود غير صحيح، تأكد منه';return}
+    if(usedCodes.includes(h)){m.textContent='هالكود مستخدم من قبل على هالجهاز';return}
+    usedCodes.push(h);extra+=PACK;LS.set('mp-codes',usedCodes);LS.set('mp-extra',extra);showQuota();
+    $('code').value='';m.textContent='';$('pay').hidden=true;$('empty').hidden=false;$('ttl').textContent='شاشة الخطة';st('تم التفعيل ✓ أضفنا لك '+ar(PACK)+' خطط');
+  }catch(e){m.textContent='ما قدرت أتحقق من الكود، حدّث الصفحة وجرب'}
+});
+showQuota();
+
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const o=get();
   if(!o.name||!o.type||!o.desc){st('عبّ اسم المشروع ونوعه ووصفه أول',true);(!o.name?$('name'):!o.type?$('type'):$('desc')).focus();return}
   if(!window.MP){st('ما قدرت أحمّل بيانات الخطة، حدّث الصفحة',true);return}
+  if(left()<=0){showPay();return}
+  $('pay').hidden=true;
+  $('host').closest('.out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   $('go').disabled=true;$('empty').hidden=true;host.hidden=false;$('acts').hidden=false;
   $('ttl').textContent='خطة '+o.name;st('جاري تجهيز الخطة…');render('');
   try{
     const parts=window.MP.buildPlan(o).split('\n\n## ');let text='';
     for(let k=0;k<parts.length;k++){text+=(k?'\n\n## ':'')+parts[k];render(text);await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:140))}
+    used++;LS.set('mp-used',used);showQuota();
     st('الخطة جاهزة ✓');
   }catch(err){st('صار خطأ، جرب مرة ثانية',true)
   }finally{$('go').disabled=false;$('stop').hidden=true;$('go').textContent='أعد إنشاء الخطة'}
