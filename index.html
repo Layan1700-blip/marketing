@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="اكتب تفاصيل مشروعك وتطلع لك خطة تسويقية كاملة مجاناً.">
 <title>خطة تسويقية لمشروعك</title>
-<meta name="claude:search" content="صفحة هبوط عربية لأداة "خطة تسويقية لمشروعك" وهي أداة تولّد خطة تسويقية كاملة بالذكاء الاصطناعي من تفاصيل مشروعك. تصميم غرفة تحكم بالأسود والرمادي الفولاذي والأحمر، فيها لوحة قراءات متحركة، وشريط أقسام، وشرح طريقة العمل، ونموذج إدخال المشروع مع الخطة الناتجة، وأسئلة شائعة وبيانات تواصل. تشبه مولدات الاستراتيجية التسويقية وصفحات منتجات SaaS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;700&display=swap">
 <style>
@@ -148,7 +147,7 @@ section.s{padding-block:clamp(56px,9vw,112px)}
   <div class="sh"><h2>من فكرة في راسك لخطة تنفّذها</h2><p>بدون اجتماعات، وبدون انتظار وكالة أسبوعين. ثلاث خطوات وتبدأ.</p></div>
   <div class="scale">
     <div><i>١</i><h3>اكتب عن مشروعك</h3><p>نوع النشاط، وش يميزك، جمهورك، ميزانيتك، وهدفك. كل ما زادت التفاصيل صارت الخطة أدق.</p></div>
-    <div><i>٢</i><h3>تنكتب الخطة قدامك</h3><p>تحليل، وجمهور، ورسالة، وقنوات، وأرقام. تشوفها تنبني سطر بسطر خلال أقل من دقيقة.</p></div>
+    <div><i>٢</i><h3>تنكتب الخطة قدامك</h3><p>تحليل، وجمهور، ورسالة، وقنوات، وأرقام. تطلع لك كاملة خلال ثواني.</p></div>
     <div><i>٣</i><h3>انسخها ونفّذ</h3><p>كل قسم فيه خطوات عملية. ابدأ بالثلاث خطوات الأولى في الخلاصة من هالأسبوع.</p></div>
   </div>
 </div></section>
@@ -226,6 +225,7 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px}
     <div class="presets"><span>جرّب مثال:</span><span id="pre"></span></div>
     <label>اسم المشروع<input id="name" required placeholder="مثال: محمصة نخبة"></label>
     <div class="row">
+      <label>المجال<select id="ind"><option value="food">مطاعم ومقاهي</option><option value="fashion">أزياء وعبايات</option><option value="ecom">متجر إلكتروني</option><option value="beauty">تجميل وصالونات</option><option value="health">صحة ولياقة وعيادات</option><option value="edu">تعليم ودورات</option><option value="tech">تطبيقات وخدمات تقنية</option><option value="b2b">خدمات للشركات</option><option value="other">مجال آخر</option></select></label>
       <label>نوع النشاط<input id="type" required placeholder="مقهى، متجر إلكتروني، تطبيق…"></label>
       <label>مرحلة المشروع<select id="stage"><option>فكرة لم تُطلق بعد</option><option>جديد (أقل من سنة)</option><option>قائم ويبي يكبر</option><option>قائم ويبي يعيد إطلاق علامته</option></select></label>
     </div>
@@ -289,12 +289,12 @@ footer{background:var(--blk);color:#fff;padding-block:clamp(56px,8vw,96px) max(3
     <div><h2>الخطة جاهزة؟<span> خلنا ننفّذها.</span></h2><p>تصميم، هوية بصرية، ومحتوى يطبّق خطتك على أرض الواقع.</p></div>
     <nav><a class="btn" href="https://wa.me/966553631700">واتساب · 0553631700</a><a class="btn o" href="https://x.com/Layan_designed">X · @Layan_designed</a></nav>
   </div>
-  <div class="fb"><span><img src="logo.png" alt=""><b class="nm" style="font-family:Readex Pro;font-size:20px;color:#fff">خطة تسويقية لمشروعك<i>.</i></b></span><span>الخطط مولّدة بالذكاء الاصطناعي، راجعها قبل التنفيذ.</span></div>
+  <div class="fb"><span><img src="logo.png" alt=""><b class="nm" style="font-family:Readex Pro;font-size:20px;color:#fff">خطة تسويقية لمشروعك<i>.</i></b></span><span>الخطط إرشادية مبنية على ممارسات التسويق في السوق السعودي، راجعها قبل التنفيذ.</span></div>
 </div></footer>
 
-<script src="https://js.puter.com/v2/"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script src="plan.js"></script>
+<script src="marked.min.js"></script>
+<script src="purify.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -313,7 +313,7 @@ const XB=[["إعلانات سناب وتيك توك",2400],["مؤثرين محل
 $('xb').innerHTML=XB.map(([n,v])=>`<div><span>${n}</span><s><i style="width:${v/2400*100}%"></i></s><em>${ar(v)} ر.س</em></div>`).join('');
 
 // faq
-const Q=[["هل الموقع مجاني؟","إيه، مجاني بالكامل. أول مرة تولّد خطة يطلب منك الموقع تسجيل دخول سريع ومجاني في Puter (منصة الذكاء الاصطناعي اللي يشتغل عليها الموقع)، وبعدها تستخدمه على طول."],["كم تاخذ الخطة وقت؟","أقل من دقيقة غالباً. تشوفها تنكتب قدامك قسم قسم، وتقدر توقفها في أي لحظة."],["هل الخطة مناسبة للسوق السعودي؟","إيه، الخطة مكتوبة للسوق السعودي والخليجي: القنوات اللي يستخدمها الجمهور هنا، والمواسم المحلية، والميزانية بالريال."],["مشروعي لسه فكرة، ينفع؟","ينفع. اختر مرحلة \"فكرة لم تُطلق بعد\" وبتركز الخطة على التحضير للإطلاق وبناء أول جمهور."],["ما أعرف كم ميزانيتي، وش أسوي؟","خلّ الخانة فاضية وبتقترح لك الخطة ميزانية واقعية تناسب حجم مشروعك وهدفك."],["هل بياناتي تنحفظ؟","البيانات اللي تكتبها تنحفظ في متصفحك بس، عشان ما تعيد كتابتها إذا رجعت."]];
+const Q=[["هل الموقع مجاني؟","إيه، مجاني بالكامل، بدون تسجيل وبدون حد لعدد الخطط."],["كم تاخذ الخطة وقت؟","ثواني. تعبّي البيانات وتضغط الزر وتطلع لك الخطة كاملة على طول."],["هل الخطة مناسبة للسوق السعودي؟","إيه، الخطة مكتوبة للسوق السعودي والخليجي: القنوات اللي يستخدمها الجمهور هنا، والمواسم المحلية، والميزانية بالريال."],["مشروعي لسه فكرة، ينفع؟","ينفع. اختر مرحلة \"فكرة لم تُطلق بعد\" وبتركز الخطة على التحضير للإطلاق وبناء أول جمهور."],["ما أعرف كم ميزانيتي، وش أسوي؟","خلّ الخانة فاضية وبتقترح لك الخطة ميزانية واقعية تناسب حجم مشروعك وهدفك."],["هل بياناتي تنحفظ؟","البيانات اللي تكتبها تنحفظ في متصفحك بس، عشان ما تعيد كتابتها إذا رجعت."]];
 $('qs').innerHTML=Q.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 // hero console animation
@@ -338,12 +338,12 @@ setTimeout(run,300);
 const CH=["إنستقرام","تيك توك","سناب شات","إكس (تويتر)","يوتيوب","لينكدإن","قوقل وإعلانات البحث","المؤثرين","واتساب","إيميل","تسويق ميداني"];
 $('chs').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" value="${c}" id="c${i}">${c}</label>`).join('');
 const P={
- "مقهى مختص":{name:"محمصة نخبة",type:"مقهى قهوة مختصة",stage:"جديد (أقل من سنة)",desc:"مقهى قهوة مختصة في حي الياسمين، نحمص البن بنفسنا ونبيع حبوب قهوة للبيت. متوسط الفاتورة 35 ريال. يميزنا جلسات هادئة للعمل والدراسة.",aud:"شباب وبنات 20-35 سنة، موظفين وطلاب جامعة، يحبون القهوة المختصة",mkt:"الرياض",bud:"6000",goal:"جذب عملاء جدد",dur:"3 أشهر"},
- "متجر عبايات":{name:"دار لين",type:"متجر عبايات إلكتروني",stage:"قائم ويبي يكبر",desc:"متجر إلكتروني على سلة يبيع عبايات عملية بتصاميم عصرية، الأسعار بين 250 و600 ريال. شحن لكل مدن المملكة خلال 3 أيام.",aud:"نساء 22-40 سنة، موظفات وطالبات، يهتمون بالموضة المحتشمة",mkt:"السعودية والخليج",bud:"15000",goal:"زيادة المبيعات",dur:"3 أشهر"},
- "تطبيق":{name:"وقتي",type:"تطبيق حجز مواعيد صالونات",stage:"فكرة لم تُطلق بعد",desc:"تطبيق يربط العملاء بالصالونات والمشاغل للحجز المباشر. نأخذ عمولة 8% من كل حجز. الإطلاق بعد شهرين.",aud:"طرفين: أصحاب صالونات ومشاغل، وعملاء 18-45 سنة",mkt:"جدة",bud:"20000",goal:"إطلاق منتج جديد",dur:"6 أشهر"}
+ "مقهى مختص":{ind:"food",name:"محمصة نخبة",type:"مقهى قهوة مختصة",stage:"جديد (أقل من سنة)",desc:"مقهى قهوة مختصة في حي الياسمين، نحمص البن بنفسنا ونبيع حبوب قهوة للبيت. متوسط الفاتورة 35 ريال. يميزنا جلسات هادئة للعمل والدراسة.",aud:"شباب وبنات 20-35 سنة، موظفين وطلاب جامعة، يحبون القهوة المختصة",mkt:"الرياض",bud:"6000",goal:"جذب عملاء جدد",dur:"3 أشهر"},
+ "متجر عبايات":{ind:"fashion",name:"دار لين",type:"متجر عبايات إلكتروني",stage:"قائم ويبي يكبر",desc:"متجر إلكتروني على سلة يبيع عبايات عملية بتصاميم عصرية، الأسعار بين 250 و600 ريال. شحن لكل مدن المملكة خلال 3 أيام.",aud:"نساء 22-40 سنة، موظفات وطالبات، يهتمون بالموضة المحتشمة",mkt:"السعودية والخليج",bud:"15000",goal:"زيادة المبيعات",dur:"3 أشهر"},
+ "تطبيق":{ind:"tech",name:"وقتي",type:"تطبيق حجز مواعيد صالونات",stage:"فكرة لم تُطلق بعد",desc:"تطبيق يربط العملاء بالصالونات والمشاغل للحجز المباشر. نأخذ عمولة 8% من كل حجز. الإطلاق بعد شهرين.",aud:"طرفين: أصحاب صالونات ومشاغل، وعملاء 18-45 سنة",mkt:"جدة",bud:"20000",goal:"إطلاق منتج جديد",dur:"6 أشهر"}
 };
 $('pre').innerHTML=Object.keys(P).map(k=>`<button type="button" class="chip" data-k="${k}">${k}</button>`).join(' ');
-const F=['name','type','stage','desc','aud','mkt','bud','goal','dur','note'];
+const F=['name','ind','type','stage','desc','aud','mkt','bud','goal','dur','note'];
 const fill=o=>{F.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.ch)document.querySelectorAll('#chs input').forEach(x=>x.checked=o.ch.includes(x.value))};
 $('pre').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){fill({...P[k],note:"",ch:[]});save()}});
 const get=()=>{const o={};F.forEach(k=>o[k]=$(k).value.trim());o.ch=[...document.querySelectorAll('#chs input:checked')].map(x=>x.value);return o};
@@ -358,7 +358,7 @@ h1:first-child,h2:first-child{margin-top:12px}
 h3{font-size:19px;margin:20px 0 6px}
 p,li{max-width:72ch}ul,ol{padding-inline-start:22px}li{margin:4px 0}
 strong{font-weight:700}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
 th,td{border:1px solid color-mix(in srgb,currentColor 22%,transparent);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:color-mix(in srgb,#7c4dd8 16%,transparent)}
 blockquote{margin:12px 0;padding:8px 14px;border-inline-start:4px solid #bce946;background:color-mix(in srgb,currentColor 6%,transparent)}
@@ -375,52 +375,20 @@ let ctl=null;
 
 
 
-function prompt(o){
-return `أنت خبير تسويق سعودي محترف بخبرة 15 سنة في السوق السعودي والخليجي. اكتب خطة تسويقية عملية ومفصلة باللغة العربية (بأسلوب واضح، ويمكن استخدام لمسة خفيفة من اللهجة السعودية في أفكار المحتوى) مبنية على بيانات المشروع التالية فقط:
 
-- اسم المشروع: ${o.name}
-- نوع النشاط: ${o.type}
-- المرحلة: ${o.stage}
-- الوصف: ${o.desc}
-- الجمهور المستهدف: ${o.aud||'غير محدد — اقترح الأنسب'}
-- السوق/المدينة: ${o.mkt||'السعودية'}
-- الميزانية الشهرية: ${o.bud?o.bud+' ريال':'غير محددة — اقترح ميزانية واقعية'}
-- الهدف الرئيسي: ${o.goal}
-- مدة الخطة: ${o.dur}
-- القنوات المفضلة: ${o.ch.length?o.ch.join('، '):'غير محددة — اختر الأنسب'}
-- ملاحظات: ${o.note||'لا يوجد'}
-
-اكتب بصيغة Markdown بهذه الأقسام بالترتيب، باستخدام ## للعناوين:
-## الخلاصة — 3 إلى 4 أسطر: الاستراتيجية الأساسية وأهم 3 خطوات تبدأ فيها هذا الأسبوع.
-## تحليل SWOT — جدول مختصر.
-## شخصيات العملاء — 2 إلى 3 شخصيات (اسم، عمر، احتياج، وين يتواجد أونلاين، وش يقنعه).
-## الرسالة والتموضع — جملة التموضع، 3 رسائل تسويقية رئيسية، ونبرة الصوت.
-## القنوات التسويقية — لكل قناة: ليش مناسبة، نوع المحتوى، عدد المنشورات أسبوعياً.
-## أفكار محتوى جاهزة — 10 أفكار محددة وقابلة للتنفيذ فوراً (فكرة + صيغة + قناة).
-## توزيع الميزانية — جدول بالريال والنسبة لكل بند، ومجموعه يساوي الميزانية الشهرية بالضبط.
-## الجدول الزمني — جدول مقسم على مدة الخطة (أسابيع لشهر واحد، أشهر لما هو أطول) مع المهام.
-## المواسم والفرص — المناسبات السعودية القريبة المناسبة للمشروع (رمضان، العيد، اليوم الوطني، يوم التأسيس، العودة للمدارس، موسم الرياض… حسب الصلة).
-## مؤشرات الأداء — جدول: المؤشر، الهدف الرقمي الواقعي، أداة القياس.
-## أخطاء تجنبها — 4 نقاط.
-
-كن محدداً وعملياً وواقعياً بالأرقام، وتجنب الكلام العام. لا تضف مقدمة أو خاتمة خارج هذه الأقسام.`}
 
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const o=get();
   if(!o.name||!o.type||!o.desc){st('عبّ اسم المشروع ونوعه ووصفه أول',true);(!o.name?$('name'):!o.type?$('type'):$('desc')).focus();return}
-  if(!window.puter){st('ما قدرت أحمّل أداة الذكاء الاصطناعي، تأكد من اتصالك وحدّث الصفحة',true);return}
-
-  ctl=new AbortController();
-  $('go').disabled=true;$('empty').hidden=true;host.hidden=false;$('acts').hidden=false;$('stop').hidden=false;
-  $('ttl').textContent='خطة '+o.name;st('جاري كتابة الخطة…');render('');
+  if(!window.MP){st('ما قدرت أحمّل بيانات الخطة، حدّث الصفحة',true);return}
+  $('go').disabled=true;$('empty').hidden=true;host.hidden=false;$('acts').hidden=false;
+  $('ttl').textContent='خطة '+o.name;st('جاري تجهيز الخطة…');render('');
   try{
-    const resp=await puter.ai.chat(prompt(o),{stream:true,signal:ctl.signal});let text='';
-    for await(const part of resp){if(ctl.signal.aborted)break;if(part&&part.type==='error')throw new Error(part.message||'error');const t=part&&(part.type==='text'||part.type===undefined)?part.text:'';if(t){text+=t;render(text)}}
-    render(text);st(text?'الخطة جاهزة ✓':'ما وصلت خطة، جرب مرة ثانية',!text);
-  }catch(err){
-
-    st(ctl.signal.aborted?'تم الإيقاف':'صار خطأ، جرب مرة ثانية',true);
+    const parts=window.MP.buildPlan(o).split('\n\n## ');let text='';
+    for(let k=0;k<parts.length;k++){text+=(k?'\n\n## ':'')+parts[k];render(text);await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:140))}
+    st('الخطة جاهزة ✓');
+  }catch(err){st('صار خطأ، جرب مرة ثانية',true)
   }finally{$('go').disabled=false;$('stop').hidden=true;$('go').textContent='أعد إنشاء الخطة'}
 });
 $('stop').addEventListener('click',()=>ctl&&ctl.abort());
